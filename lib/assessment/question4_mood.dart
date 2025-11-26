@@ -229,7 +229,7 @@ class _Question4MoodState extends State<Question4Mood> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: () => Navigator.pushNamed(context, "/q7"),
+                  onPressed: () => Navigator.pushNamed(context, "/q5"),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.brown,
                     shape: RoundedRectangleBorder(

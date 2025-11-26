@@ -12,21 +12,37 @@ class _Question2GenderState extends State<Question2Gender> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F3EE),
+
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
         leading: Container(
-          margin: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
-          decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFF5B4636), width: 2),
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF5B4636)),
-            onPressed: () => Navigator.pop(context),
+          margin: const EdgeInsets.only(left: 16),
+          child: GestureDetector(
+            onTap: () => Navigator.pop(context),
+            child: Container(
+              width: 45,
+              height: 45,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: const Color(0xFF5B4636),
+                  width: 2.2,
+                ),
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.arrow_back,
+                  color: Color(0xFF5B4636),
+                  size: 22,
+                ),
+              ),
+            ),
           ),
         ),
       ),
+
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 22),
         child: Column(
@@ -62,8 +78,7 @@ class _Question2GenderState extends State<Question2Gender> {
               value: "female",
             ),
 
-            // Ini yang bikin tombol-tombolnya selalu di bawah
-            const Spacer(), // <-- dorong semua yang di bawahnya ke bottom
+            const Spacer(),
 
             // SKIP BUTTON
             GestureDetector(
@@ -121,7 +136,8 @@ class _Question2GenderState extends State<Question2Gender> {
                 ),
               ),
             ),
-            const SizedBox(height: 30), // jarak aman dari bottom navigation kalau ada
+
+            const SizedBox(height: 30),
           ],
         ),
       ),

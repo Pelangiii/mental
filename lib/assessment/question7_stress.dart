@@ -28,53 +28,149 @@ class _Question7StressState extends State<Question7Stress> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text("Assessment"),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.brown,
         elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: const Color(0xFF4A342E),
       ),
-      body: Padding(
-        padding: EdgeInsets.all(20),
-        child: Column(
-          children: [
-            Text(
-              "How would you rate your stress level?",
-              style: TextStyle(
-                  fontSize: 22, fontWeight: FontWeight.bold, color: Colors.brown),
-            ),
-            SizedBox(height: 20),
 
-            Text(
-              stress.toInt().toString(),
-              style: TextStyle(fontSize: 90, color: Colors.brown),
-            ),
+      body: Column(
+        children: [
+          const SizedBox(height: 10),
 
-            Slider(
-              value: stress,
-              min: 1,
-              max: 5,
-              divisions: 4,
-              onChanged: (v) => setState(() => stress = v),
-            ),
+          
+          Expanded(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 22),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    // TEXT PERTANYAAN
+                    const Text(
+                      "How would you rate your\nstress level?",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 28,
+                        color: Color(0xFF5B4636),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
 
-            Text(
-              label(),
-              style: TextStyle(fontSize: 18),
-            ),
+                    const SizedBox(height: 30),
 
-            Spacer(),
+                    // ANGKA BESAR
+                    Text(
+                      stress.toInt().toString(),
+                      style: const TextStyle(
+                        fontSize: 120,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF4A342E),
+                      ),
+                    ),
 
-            ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.brown,
-                minimumSize: Size(double.infinity, 50),
+                    const SizedBox(height: 35),
+
+                    // SLIDER CUSTOM ANGKA (1–5)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(5, (index) {
+                        int number = index + 1;
+                        bool isActive = number == stress.toInt();
+
+                        return GestureDetector(
+                          onTap: () {
+                            setState(() => stress = number.toDouble());
+                          },
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            width: isActive ? 55 : 40,
+                            height: isActive ? 55 : 40,
+                            decoration: BoxDecoration(
+                              color: isActive
+                                  ? const Color(0xFFE38A3B)
+                                  : Colors.white,
+                              borderRadius: BorderRadius.circular(40),
+                              boxShadow: isActive
+                                  ? [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.1),
+                                        blurRadius: 8,
+                                      )
+                                    ]
+                                  : [],
+                              border: Border.all(
+                                color: isActive
+                                    ? const Color(0xFFE38A3B)
+                                    : Colors.grey.shade300,
+                                width: 2,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                number.toString(),
+                                style: TextStyle(
+                                  color: isActive
+                                      ? Colors.white
+                                      : const Color(0xFF4A342E),
+                                  fontSize: isActive ? 18 : 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+
+                    const SizedBox(height: 25),
+
+                    // LABEL CONTOH: "You Are Extremely Stressed Out."
+                    Text(
+                      label(),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        color: Color(0xFF5B4636),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Text("Finish"),
-            )
-          ],
-        ),
+            ),
+          ),
+
+          // ========= BUTTON CONTINUE DI BAGIAN BAWAH =========
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            child: GestureDetector(
+              onTap: () {},
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF4A342E),
+                  borderRadius: BorderRadius.circular(40),
+                ),
+                child: const Center(
+                  child: Text(
+                    "Continue   →",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 25),
+        ],
       ),
     );
   }

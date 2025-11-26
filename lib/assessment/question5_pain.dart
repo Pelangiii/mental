@@ -16,32 +16,50 @@ class _Question5PhysicalState extends State<Question5Physical> {
     final bool isSelected = selectedOption == value;
 
     return GestureDetector(
-      onTap: () {
-        setState(() => selectedOption = value);
-      },
+      onTap: () => setState(() => selectedOption = value),
       child: AnimatedContainer(
         duration: Duration(milliseconds: 200),
-        margin: EdgeInsets.only(bottom: 14),
-        padding: EdgeInsets.all(18),
+        margin: EdgeInsets.only(bottom: 18),
+        padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.green.shade200 : Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(18),
+          color: isSelected ? Color(0xFFA8B86E) : Color(0xFFF1F1F1),
+          borderRadius: BorderRadius.circular(28),
           boxShadow: isSelected
-              ? [BoxShadow(color: Colors.black12, blurRadius: 6)]
+              ? [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 8,
+                    offset: Offset(0, 4),
+                  ),
+                ]
               : [],
         ),
-        child: Column(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(
-                  isSelected ? Icons.check_circle : Icons.circle_outlined,
-                  color: Colors.brown,
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Text(
+            // ICON KIRI DALAM BULATAN
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.5),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                isSelected ? Icons.close : Icons.check,
+                color: Colors.brown,
+                size: 22,
+              ),
+            ),
+
+            SizedBox(width: 14),
+
+            // TEXT
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
                     label,
                     style: TextStyle(
                       fontSize: 18,
@@ -49,17 +67,27 @@ class _Question5PhysicalState extends State<Question5Physical> {
                       color: Colors.brown,
                     ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 6),
-            Text(
-              description,
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade700,
+                  SizedBox(height: 6),
+                  Text(
+                    description,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.brown.withOpacity(0.7),
+                      height: 1.4,
+                    ),
+                  ),
+                ],
               ),
-            )
+            ),
+
+            // RADIO BUTTON KANAN
+            Icon(
+              isSelected
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
+              color: Colors.white,
+              size: 26,
+            ),
           ],
         ),
       ),
@@ -69,26 +97,42 @@ class _Question5PhysicalState extends State<Question5Physical> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // APPBAR MODEL BUNDER KIRI SESUAI DESAIN
       appBar: AppBar(
-        title: Text("Assessment"),
+        leading: Container(
+          margin: EdgeInsets.only(left: 16, top: 6, bottom: 6),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.brown, width: 1.4),
+          ),
+          child: IconButton(
+            icon: Icon(Icons.arrow_back, color: Colors.brown),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ),
         backgroundColor: Colors.white,
-        foregroundColor: Colors.brown,
         elevation: 0,
       ),
+
       body: Padding(
-        padding: EdgeInsets.all(22),
+        padding: EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SizedBox(height: 22),
+
+            // TITLE DI TENGAH
             Text(
               "Are you experiencing any\nphysical distress?",
               style: TextStyle(
-                fontSize: 22,
+                fontSize: 26,
                 fontWeight: FontWeight.bold,
+                height: 1.3,
                 color: Colors.brown,
               ),
             ),
-            SizedBox(height: 24),
+
+            SizedBox(height: 32),
 
             // OPTION 1
             optionTile(
@@ -101,23 +145,39 @@ class _Question5PhysicalState extends State<Question5Physical> {
             // OPTION 2
             optionTile(
               label: "No Physical Pain At All",
-              description: "I'm not experiencing any physical pain in my body at all :)",
+              description:
+                  "I'm not experiencing any physical pain in my body at all :)",
               value: "no",
             ),
 
             Spacer(),
 
-            ElevatedButton(
-              onPressed: selectedOption == null
-                  ? null
-                  : () => Navigator.pushNamed(context, "/q6"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.brown,
-                disabledBackgroundColor: Colors.brown.withOpacity(0.3),
-                minimumSize: Size(double.infinity, 50),
+            // BUTTON CONTINUE
+            Container(
+              width: double.infinity,
+              height: 54,
+              child: ElevatedButton(
+                onPressed: selectedOption == null
+                    ? null
+                    : () => Navigator.pushNamed(context, "/q6"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.brown,
+                  disabledBackgroundColor: Colors.brown.withOpacity(0.3),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                ),
+                child: Text(
+                  "Continue  →",
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.white
+                  ),
+                ),
               ),
-              child: Text("Continue →"),
-            )
+            ),
+
+            SizedBox(height: 18),
           ],
         ),
       ),
